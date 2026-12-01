@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% from "_cards.html" import cards %}
+{% block body %}
+{% if not term %}
+<section class="hero">
+  <h1>ඉගෙන ගන්න, ඕනම වෙලාවක</h1>
+  <p>Class video පාඩම් අනුව පිළිවෙළට.</p>
+</section>
+<h2>Subjects</h2>
+<div class="subjects">
+{% for s in subjects %}
+  <a class="subject c{{ loop.index0 % 5 }}" href="{{ url_for('subject', sid=s.id) }}">
+    <b>{{ s.name }}</b><span>{{ s.n }} videos</span>
+  </a>
+{% endfor %}
+</div>
+{% endif %}
+<h2>{{ 'Search: ' ~ term if term else 'අලුත් videos' }}</h2>
+{% if videos %}{{ cards(videos) }}{% else %}<p class="empty">තවම video නැහැ.</p>{% endif %}
+{% endblock %}

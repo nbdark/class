@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Class Videos{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="{{ url_for('home') }}"><span>▶</span> Class Videos</a>
+  <form class="search" action="{{ url_for('home') }}">
+    <input name="q" placeholder="Video / පාඩම හොයන්න..." value="{{ term or '' }}">
+  </form>
+  <a class="adminlink" href="{{ url_for('admin') }}">Admin</a>
+</div></header>
+<main class="wrap">
+  {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+<footer>© Class Videos</footer>
+</body>
+</html>

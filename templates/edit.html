@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<form class="panel" method="post">
+  <h2>Video Edit</h2>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <select name="lesson_id">{% for l in lessons %}<option value="{{ l.id }}" {{ 'selected' if l.id == v.lesson_id }}>{{ l.subject }} / {{ l.name }}</option>{% endfor %}</select>
+  <input name="title" value="{{ v.title }}" maxlength="150" required>
+  <textarea name="description" rows="4">{{ v.description }}</textarea>
+  <button>Save</button> <a href="{{ url_for('admin') }}">Cancel</a>
+</form>
+{% endblock %}

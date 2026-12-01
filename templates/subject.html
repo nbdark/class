@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_cards.html" import cards %}
+{% block title %}{{ s.name }} - Class Videos{% endblock %}
+{% block body %}
+<h1>{{ s.name }}</h1>
+{% if lessons %}<nav class="chips">{% for l, v in lessons %}<a href="#l{{ l.id }}">{{ l.name }}</a>{% endfor %}</nav>{% endif %}
+{% for l, videos in lessons %}
+  <h2 id="l{{ l.id }}">{{ l.name }}</h2>
+  {% if videos %}{{ cards(videos) }}{% else %}<p class="empty">මේ පාඩමට තවම video නැහැ.</p>{% endif %}
+{% else %}<p class="empty">තවම පාඩම් නැහැ.</p>{% endfor %}
+{% endblock %}

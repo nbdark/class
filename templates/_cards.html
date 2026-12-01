@@ -1,0 +1,17 @@
+{% macro cards(videos) %}
+<div class="grid">
+{% for v in videos %}
+  <a class="card" href="{{ url_for('video', vid=v.id) }}">
+    <div class="thumb">
+      {% if v.youtube %}<img src="https://i.ytimg.com/vi/{{ v.youtube }}/hqdefault.jpg" alt="" loading="lazy">{% endif %}
+      <span class="play">▶</span>
+    </div>
+    <div class="info">
+      <small>{{ v.subject }} · {{ v.lesson }}</small>
+      <h3>{{ v.title }}</h3>
+      <p>👁 {{ v.views }} &nbsp; ❤ {{ v.likes }} &nbsp; 💬 {{ v.ncomments }}</p>
+    </div>
+  </a>
+{% endfor %}
+</div>
+{% endmacro %}

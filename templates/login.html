@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<form class="panel login" method="post">
+  <h2>Admin Login</h2>
+  <input type="hidden" name="csrf" value="{{ session.csrf }}">
+  <input type="password" name="password" placeholder="Password" required autofocus>
+  <button>Login</button>
+</form>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% from "_cards.html" import cards %}
+{% block title %}{{ v.title }} - Class Videos{% endblock %}
+{% block body %}
+<div class="watch">
+  <div class="player">
+  {% if v.youtube %}
+    <iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube }}" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  {% else %}
+    <video src="{{ url_for('media', name=v.filename) }}" controls playsinline preload="metadata"></video>
+  {% endif %}
+  </div>
+  <small><a href="{{ url_for('subject', sid=v.subject_id) }}">{{ v.subject }}</a> · {{ v.lesson }}</small>
+  <h1>{{ v.title }}</h1>
+  <div class="actions">
+    <button id="like" class="{{ 'on' if liked }}" aria-pressed="{{ 'true' if liked else 'false' }}">❤ Like <b>{{ v.likes }}</b></button>
+    <span>👁 {{ v.views }} views</span>
+  </div>
+  {% if v.description %}<p class="desc">{{ v.description }}</p>{% endif %}
+
+  <section id="comments" class="panel">
+    <h2>Comments ({{ comments|length }})</h2>
+    <form method="post" action="{{ url_for('comment', vid=v.id) }}">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      <input name="name" placeholder="ඔයාගේ නම" maxlength="40" required>
+      <textarea name="body" placeholder="Comment එකක් ලියන්න..." maxlength="500" rows="3" required></textarea>
+      <button>Comment</button>
+    </form>
+    {% for c in comments %}<div class="comment"><b>{{ c.name }}</b> <small>{{ c.created[:10] }}</small><p>{{ c.body }}</p></div>{% endfor %}
+  </section>
+</div>
+{% if more %}<h2>මේ පාඩමේ තව videos</h2>{{ cards(more) }}{% endif %}
+<script>
+const b = document.getElementById('like');
+b.onclick = async () => {
+  b.disabled = true;
+  try {
+    const r = await fetch({{ url_for('like', vid=v.id)|tojson }}, {method:'POST', headers:{'X-CSRF': {{ session.csrf|tojson }}}});
+    const d = await r.json();
+    b.classList.toggle('on', d.liked); b.setAttribute('aria-pressed', d.liked);
+    b.querySelector('b').textContent = d.count;
+  } finally { b.disabled = false; }
+};
+</script>
+{% endblock %}
